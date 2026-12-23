@@ -1,0 +1,23 @@
+{
+  "name": "my-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.1",
+    "pug": "^3.0.3",
+    "sass": "1.93.3",
+    "vite": "7.1.12"
+  },
+  "overrides": {
+    "postcss": "8.5.6",
+    "rollup": "4.60.4"
+  }
+}

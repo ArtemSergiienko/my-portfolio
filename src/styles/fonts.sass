@@ -1,0 +1,6 @@
+@each $weight, $name in (500: medium, 700: bold)
+  @font-face
+    font-family: Gilroy
+    src: url('../assets/fonts/Gilroy-#{$name}.woff2') format('woff2')
+    font-weight: $weight
+    font-display: swap
