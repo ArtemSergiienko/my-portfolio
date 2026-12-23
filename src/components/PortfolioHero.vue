@@ -7,8 +7,8 @@ const { english, translate, links } = useLanguage();
 <template lang="pug">
 header#intro
   .bar
-    a.bar__logo(href="#intro" aria-label="Artem Serhiienko") AS
-      span .
+    a.bar__logo(href="#intro" aria-label="Artem Serhiienko")
+      img(src="/mark.svg" alt="" width="40" height="40")
     nav
       a(v-for="(label, id) in links" :key="id" :href="'#' + id") {{ label }}
     button.bar__lang(@click="english = !english" :aria-label="translate('Switch to English', 'Перейти на русский')")
@@ -16,6 +16,9 @@ header#intro
       |  / 
       span(:class="{ active: english }") EN
   .hero
+    picture.hero__background
+      source(srcset="@/assets/images/layers.webp" type="image/webp")
+      img(src="@/assets/images/layers.webp" alt="" fetchpriority="high")
     .hero__role Frontend Developer · {{ translate('34 года', '34 years old') }}
     h1 {{ translate('Артем', 'Artem') }}
       br
@@ -37,10 +40,10 @@ header#intro
   font-size: 16px
   font-weight: 700
   &__logo
-    font-size: 34px
-    letter-spacing: -.08em
-    span
-      color: #369580
+    display: flex
+    border-radius: 6px
+    &:focus-visible
+      outline-offset: 4px
   &__lang
     font-size: 14px
     color: #657874
@@ -53,7 +56,22 @@ nav
 .hero
   padding: clamp(62px, 7vw, 104px) 6%
   border-radius: 28px
-  background: linear-gradient(90deg, #e6eee6 3%, rgba(230,238,230,.93) 30%, transparent 76%), url('@/assets/images/mountains.jpg') center 62% / cover
+  position: relative
+  isolation: isolate
+  overflow: hidden
+  &__background, &__background::after
+    position: absolute
+    inset: 0
+  &__background
+    z-index: -1
+    img
+      width: 100%
+      height: 100%
+      object-fit: cover
+      object-position: 65% center
+    &::after
+      content: ''
+      background: linear-gradient(90deg, #e6eee6 3%, rgba(230,238,230,.8) 41%, transparent 59%)
   &__role
     display: flex
     align-items: center
@@ -84,9 +102,15 @@ h1
   nav
     gap: 12px
   .hero
-    padding: 42px 7% 180px
+    padding: 42px 7% 256px
     border-radius: 20px
-    background: linear-gradient(#e6eee6 20%, rgba(230,238,230,.85) 45%, transparent 84%), url('@/assets/images/mountains.jpg') 65% bottom / cover
+    &__background img
+      position: absolute
+      bottom: 0
+      height: 264px
+      object-position: 100% center
+    &__background::after
+      background: linear-gradient(#e6eee6 calc(100% - 265px), transparent calc(100% - 206px))
     &__role
       font-size: 12px
   h1

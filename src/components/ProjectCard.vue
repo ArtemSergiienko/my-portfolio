@@ -9,7 +9,7 @@ const props = defineProps({
 const { translate } = useLanguage();
 const dialog = ref(null);
 const zoomed = ref(false);
-const image = new URL(`../assets/images/${props.project.image}.${props.project.format || 'jpg'}`, import.meta.url).href;
+const webp = new URL(`../assets/images/${props.project.image}.webp`, import.meta.url).href;
 </script>
 
 <template lang="pug">
@@ -18,8 +18,9 @@ component.project(
   v-bind="project.url ? { href: project.url, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button', 'aria-haspopup': 'dialog' }"
   @click="dialog?.showModal()"
 )
-  span.project__preview
-    img(:src="image" alt="" loading="lazy")
+  picture.project__preview
+    source(:srcset="webp" type="image/webp")
+    img(:src="webp" alt="" loading="lazy")
   span.project__title
     | {{ project.name }}
     span.icon(v-if="project.url" aria-hidden="true") ↗
@@ -30,7 +31,9 @@ dialog(v-if="!project.url" ref="dialog" :aria-label="project.name" @close="zoome
   button.close(:aria-label="translate('Закрыть', 'Close')" @click="dialog.close()") ×
   .viewer
     button.zoom(:class="{ zoomed }" :aria-pressed="zoomed" @click="zoomed = !zoomed")
-      img(:src="image" :alt="project.name" loading="lazy")
+      picture
+        source(:srcset="webp" type="image/webp")
+        img(:src="webp" :alt="project.name" loading="lazy")
 </template>
 
 <style lang="sass" scoped>
@@ -50,6 +53,8 @@ dialog
 .zoom
   display: block
   cursor: zoom-in
+  picture
+    display: block
   &.zoomed img
     max-width: none
     max-height: none

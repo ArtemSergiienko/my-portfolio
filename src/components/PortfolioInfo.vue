@@ -11,7 +11,10 @@ const profiles = {
 
 <template lang="pug">
 section#about.info
-  h2 {{ links.about }}
+  .about-heading
+    h2 {{ links.about }}
+    picture.portrait
+      img(src="@/assets/images/portrait.webp" alt="" width="640" height="640" loading="lazy")
   div
     p {{ translate('С 2019 года разрабатываю сайты и веб-приложения. Делаю адаптивную вёрстку, настраиваю CSS-анимации и проверяю интерфейсы в разных браузерах. Среди моих работ — сервис прогноза погоды для Килиманджаро, сайты жилых комплексов и другое.', 'I have been building websites and web apps since 2019. I create responsive layouts, animate interfaces with CSS and test them across browsers. My work includes a weather service for Kilimanjaro, residential property websites and other projects.') }}
     ul
@@ -95,4 +98,26 @@ article
     margin-top: 32px
     padding-top: 32px
     border-top: 1px solid var(--line)
+.portrait
+  display: block
+  width: min(75%, 240px)
+  margin-top: 24px
+  img
+    display: block
+    width: 100%
+    height: auto
+    aspect-ratio: 1
+    object-fit: cover
+    border-radius: 24px
+
++max-w(780)
+  .about-heading
+    display: flex
+    align-items: center
+    justify-content: space-between
+  .portrait
+    width: 88px
+    margin-top: 0
+    img
+      border-radius: 50%
 </style>

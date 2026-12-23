@@ -12,7 +12,6 @@ export const projects = [
   {
     "name": "Itinerary Overview",
     "image": "itinerary",
-    "format": "png",
     "url": null
   },
   {
