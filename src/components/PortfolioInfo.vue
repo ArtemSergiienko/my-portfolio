@@ -13,9 +13,26 @@ const profiles = {
 section#about.info
   h2 {{ links.about }}
   div
-    p {{ translate('Разрабатываю сайты и веб-приложения. Среди моих работ — сервис прогноза погоды для Килиманджаро, сайты жилых комплексов и календарь на Vue.', 'I build websites and web apps. My work includes a weather service for Kilimanjaro, residential property websites and a calendar built with Vue.') }}
+    p {{ translate('С 2019 года разрабатываю сайты и веб-приложения. Делаю адаптивную вёрстку, настраиваю CSS-анимации и проверяю интерфейсы в разных браузерах. Среди моих работ — сервис прогноза погоды для Килиманджаро, сайты жилых комплексов и другое.', 'I have been building websites and web apps since 2019. I create responsive layouts, animate interfaces with CSS and test them across browsers. My work includes a weather service for Kilimanjaro, residential property websites and other projects.') }}
     ul
-      li(v-for="skill in ['Vue', 'JavaScript', 'HTML', 'CSS', 'Git']" :key="skill") {{ skill }}
+      li(v-for="skill in ['Vue', 'JavaScript (ES6)', translate('React · небольшой опыт', 'React · limited experience'), 'HTML5', 'CSS3', 'Sass / SCSS', 'SVG', 'Webpack', 'Git']" :key="skill") {{ skill }}
+section#experience.info
+  h2 {{ translate('Опыт работы', 'Experience') }}
+  div
+    article
+      small {{ translate('Январь 2021 — настоящее время', 'January 2021 — Present') }}
+      h3 Antonov group
+      span {{ translate('Фронтенд-разработчик · Полная занятость', 'Frontend Developer · Full-time') }}
+    article
+      small {{ translate('Январь 2019 — январь 2021', 'January 2019 — January 2021') }}
+      h3 Rocket Science
+      span {{ translate('Фронтенд-разработчик · Полная занятость', 'Frontend Developer · Full-time') }}
+section.info
+  h2 {{ translate('Образование', 'Education') }}
+  article
+    small 2010 — 2014
+    h3 ДФ УГУФМТ
+    span {{ translate('Бакалавр по специальности «Финансы и кредит»', 'Bachelor’s degree in Finance and Credit') }}
 footer#footer.info
   h2 {{ links.footer }}
   .profiles
@@ -65,4 +82,17 @@ li
 .top
   padding: 24px 0 48px
   font-size: 16px
+article
+  font-size: clamp(17px, 1.5vw, 21px)
+  small
+    opacity: .75
+    font-variant-numeric: tabular-nums
+  h3
+    margin: 10px 0 6px
+    font-size: clamp(26px, 2.6vw, 38px)
+    letter-spacing: -.03em
+  & + article
+    margin-top: 32px
+    padding-top: 32px
+    border-top: 1px solid var(--line)
 </style>
