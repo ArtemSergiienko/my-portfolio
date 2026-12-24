@@ -1,5 +1,10 @@
 export const projects = [
   {
+    "name": "Движение вверх",
+    "image": "movementup",
+    "url": "https://movementup.ru/"
+  },
+  {
     "name": "Vellaart",
     "image": "vellaart",
     "url": "https://vellaart.com/"
